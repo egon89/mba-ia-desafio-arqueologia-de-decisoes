@@ -72,11 +72,9 @@ Tudo nesta seção vem do Slack de 2023-09-12.
 
 ### Negativas
 
-Nenhuma fonte relata problema causado pela mudança (Needs Input). O código mostra três limites, sem registro de que alguém os tenha discutido:
+Nenhuma fonte relata problema causado pela mudança (Needs Input).
 
-- **O aceite só é gravado no cadastro.** O campo nasce falso para todos, inclusive para quem já era paciente (`e1dc55f`, 2023-09-06), e o painel nunca teve rota para editar paciente. Pelo código, quem foi cadastrado sem aceite continua no SMS.
-- **O aceite não chegou à API do app.** Em 2023-09-12, Beatriz escreveu que "no app entra na próxima versão". Até o estado atual do repositório, a API não lê nem grava esse campo.
-- **Para quem aceitou o WhatsApp, a reserva só reage a erro na chamada.** Rafael disse "se a mensagem falhar", e no código o SMS sai quando o envio à Meta gera erro (`16d93d2`). O sistema não consulta nem recebe a situação da entrega, então uma mensagem aceita pela Meta e não entregue não aciona o SMS.
+- **O alcance depende do aceite e de erro na chamada.** O WhatsApp só sai para quem deu o aceite, gravado no cadastro, e para essas pessoas o SMS de reserva só sai quando a chamada falha: Rafael disse "se a mensagem falhar". Os limites estão nos [riscos do HLD](../HLD.md#riscos).
 
 **E-mail fora das opções.** O `16d93d2` também tirou o e-mail da lista de canais possíveis. O código dele só foi apagado depois, como conta a [ADR-008](ADR-008-lembretes-por-sms-com-twilio.md).
 

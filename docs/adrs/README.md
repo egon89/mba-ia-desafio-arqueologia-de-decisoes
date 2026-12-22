@@ -121,8 +121,8 @@ O critério é a regra dos 3 Es. Uma decisão vira ADR quando é:
 | Evento de mudança de status e seus listeners | `8aad4ed`, `9c5c3ab`, `3f24942` | **Não é estrutural.** Organiza o código dentro do monólito, sem componente nem integração nova, e desfazer é barato. |
 | Serviço de disponibilidade da agenda | `e3b2252`, `8cd4f7d` | **Não é estrutural.** É uma refatoração que junta a regra de horários em uma classe. |
 | Remoção do código de e-mail dos lembretes | `5b4aca3` | **Não é estrutural.** Apaga uma classe que já não era usada. A mudança de canal está nas ADRs 008 e 016. |
-| Scheduler em contêiner próprio | `d93c79b` | **Não é estrutural.** Muda onde o agendador roda no `docker-compose.yml`, não o que ele faz. |
-| Sentry para erros | `2bc64ae` | **Não é estrutural.** Integra um serviço de monitoramento sem mudar dados nem fronteiras, e sair dele é barato. |
+| Scheduler em contêiner próprio | `d93c79b` | **Não é estrutural.** Acrescenta um container ao `docker-compose.yml` para um comando que já existia, e custa pouco desfazer: são 11 linhas. |
+| Sentry para erros | `2bc64ae` | **Não é estrutural.** Acrescenta uma integração de monitoramento, mas custa pouco desfazer: um pacote, um arquivo de configuração e uma chamada no tratamento de erros. |
 | Cabeçalho `X-Clinica` na API e sua remoção | `e75f608`, `9356b12` | **Não é estrutural sozinho.** É um detalhe de como a API identifica a clínica, contado nas ADRs 010 e 015. |
 | Regras de deploy: sexta-feira, 20h e congelamento de fim de ano | `contexto/slack/arquitetura.md`, 2020-02-14; `docs/postmortems/2022-04-12-deploy-travado.md`; `contexto/slack/geral.md`, 2024-12-13 | **Não é estrutural.** São regras de processo da equipe. |
 | Sessão do painel em arquivo, em 2019 | `c5c258b` | **Não é evidente.** É o padrão que veio com o Laravel, sem sinal de escolha. A troca para o Redis está na ADR-013. |

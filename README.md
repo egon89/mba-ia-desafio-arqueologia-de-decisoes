@@ -18,7 +18,7 @@ O enunciado original está no commit base: `git show 683762f:README.md`.
 1. O índice, para ter a linha do tempo.
 2. O C1 e o C2, e depois o HLD, para saber como o sistema é hoje.
 3. O C3, para os componentes da aplicação.
-4. As ADRs, começando pela do [schema único com tenant_id](docs/adrs/ADR-015-schema-unico-com-tenant-id.md), a mais ligada às demais.
+4. As ADRs, começando pela do [schema único com tenant_id](docs/adrs/ADR-015-schema-unico-com-tenant-id.md), em que as fontes divergem sobre o motivo da unificação.
 
 Para gerar as imagens dos diagramas:
 
