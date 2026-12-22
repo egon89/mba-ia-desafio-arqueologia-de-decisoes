@@ -1,0 +1,84 @@
+@startuml horalis-c3
+!pragma charset UTF-8
+!include <C4/C4_Component>
+
+title C3 • Componentes - Horalis
+
+Container(nginx, "nginx", "nginx 1.27.5", "Repasse FastCGI")
+
+Container_Boundary(app, "app") {
+    Component(middlewares, "Middlewares web e api", "app/Http/Kernel.php", "Sessão, CSRF e limite de requisições")
+    Component(identificar, "IdentificarTenant", "Middleware", "Define a clínica do usuário ou paciente autenticado")
+    Component(painel, "Controllers do painel", "app/Http/Controllers", "Login, agenda, agendamentos, pacientes, anexos, profissionais, lista de espera")
+    Component(api, "Controllers da API v1", "Controllers/Api/V1", "Token, horários e agendamentos")
+    Component(resource, "AgendamentoResource", "API Resource", "JSON do agendamento")
+    Component(cpf, "Regra Cpf", "app/Rules", "Valida os dígitos")
+    Component(disponibilidade, "Disponibilidade", "app/Agenda", "Horários livres, conflito, feriados e bloqueios")
+    Component(anexos, "ArmazenamentoAnexos", "app/Anexos", "Grava o anexo e assina a URL")
+    Component(tenancy, "TenantContext, TenantScope, BelongsToTenant", "app/Tenancy", "Clínica ativa e filtro por tenant_id")
+    Component(models, "HashCpf e casts dos models", "app/Models, app/Criptografia", "Acesso a dados, cifragem de CPF e notas, hash de CPF")
+    Component(eventos, "AgendamentoStatusAlterado, RegistrarMudancaDeStatus, AvisarListaEspera", "Evento e listeners síncronos", "Log da mudança e lista de espera")
+    Component(comandos, "RelatorioFaltas, CriptografarDadosPacientes", "Comandos artisan", "Execução manual")
+    Component(handler, "Handler", "app/Exceptions", "Envia exceções ao Sentry; vale nos três processos")
+}
+
+Container_Boundary(scheduler, "scheduler (mesmo código)") {
+    Component(enfileirar, "EnfileirarLembretes", "Comando agendado", "A cada 10 minutos")
+}
+
+Container_Boundary(worker, "worker (mesmo código)") {
+    Component(job, "EnviarLembreteAgendamento", "Job na fila", "Revalida, monta a mensagem e envia")
+    Component(canais, "CanalLembrete, FabricaDeCanais, CanalComFallback, LogCanal", "app/Lembretes", "Cadeia de canais; driver log só registra")
+    Component(whatsapp, "WhatsAppCloud", "Canal", "Usa Telefone")
+    Component(sms, "SmsTwilio", "Canal", "Usa Telefone")
+}
+
+ContainerDb(postgres, "postgres", "PostgreSQL 16.15", "Banco")
+ContainerDb(redis, "redis", "Redis 7.2.16", "Fila, sessões, travas")
+ContainerDb(s3, "s3", "adobe/s3mock 4.7.0", "Anexos")
+System_Ext(meta, "WhatsApp Cloud API (Meta)", "Canal principal")
+System_Ext(twilio, "Twilio", "SMS de reserva")
+System_Ext(sentry, "Sentry", "Erros")
+
+Rel_D(nginx, middlewares, "Painel e API", "FastCGI")
+Rel_D(middlewares, identificar, "Rotas autenticadas")
+Rel_D(middlewares, painel, "Login")
+Rel_D(middlewares, api, "Token")
+Rel(middlewares, redis, "Sessão e limite", "RESP")
+Rel(identificar, tenancy, "Define a clínica")
+Rel_D(identificar, painel, "Demais rotas")
+Rel_D(identificar, api, "Demais rotas")
+Rel(identificar, models, "Carrega a clínica")
+
+Rel(painel, cpf, "Valida")
+Rel(api, resource, "Formata")
+Rel(api, tenancy, "Slug no token; clínica atual")
+Rel(painel, tenancy, "Clínica atual")
+Rel(painel, disponibilidade, "Conflito e bloqueio")
+Rel(api, disponibilidade, "Horários")
+Rel(painel, anexos, "Anexos")
+Rel(painel, models, "Usa")
+Rel(api, models, "Usa")
+Rel(disponibilidade, models, "Consulta")
+Rel(anexos, models, "Registra")
+Rel(models, tenancy, "Escopo")
+BiRel(models, eventos, "Dispara e grava aviso")
+Rel(comandos, models, "Relatório")
+Rel(comandos, postgres, "Cifra sem models", "SQL")
+
+Rel(models, postgres, "Lê e grava", "SQL")
+Rel(anexos, s3, "Grava", "API S3")
+Rel(handler, sentry, "Reporta", "HTTPS")
+
+Rel(enfileirar, postgres, "Busca pelos models", "SQL")
+Rel(enfileirar, redis, "Marca e despacha", "RESP")
+Rel_U(job, redis, "Consome a fila", "RESP")
+Rel(job, postgres, "Recarrega e marca pelos models", "SQL")
+Rel(job, canais, "Envia")
+Rel(canais, whatsapp, "1º")
+Rel(canais, sms, "Reserva")
+Rel(whatsapp, meta, "Envia", "HTTPS")
+Rel(sms, twilio, "Envia", "HTTPS")
+
+SHOW_LEGEND()
+@enduml

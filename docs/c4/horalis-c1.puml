@@ -1,0 +1,32 @@
+@startuml horalis-c1
+!pragma charset UTF-8
+!include <C4/C4_Context>
+
+title C1 • Contexto - Horalis
+
+Person(equipe, "Equipe da clínica", "Cuida da agenda, dos pacientes e dos anexos")
+Person(paciente, "Paciente", "Marca consultas e recebe lembretes")
+
+System_Ext(appPaciente, "App do paciente", "Cliente da API, fora deste repositório")
+System(horalis, "Horalis", "Agendamento de consultas para várias clínicas")
+
+System_Ext(s3, "Amazon S3", "Guarda os anexos")
+System_Ext(meta, "WhatsApp Cloud API (Meta)", "Canal principal de lembrete")
+System_Ext(twilio, "Twilio", "SMS, canal de reserva")
+System_Ext(sentry, "Sentry", "Recebe as exceções não tratadas")
+
+Rel_R(paciente, appPaciente, "Usa")
+Rel_D(equipe, horalis, "Usa o painel")
+Rel_D(appPaciente, horalis, "Consulta horários e agenda")
+
+Rel_D(horalis, s3, "Grava os anexos")
+Rel_D(horalis, meta, "Envia lembrete")
+Rel_D(horalis, twilio, "Envia SMS de reserva")
+Rel_D(horalis, sentry, "Reporta erros")
+
+Rel(equipe, s3, "Baixa anexo por link temporário")
+Rel_U(meta, paciente, "Entrega WhatsApp")
+Rel_U(twilio, paciente, "Entrega SMS")
+
+SHOW_LEGEND()
+@enduml

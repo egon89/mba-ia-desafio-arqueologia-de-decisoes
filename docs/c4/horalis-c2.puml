@@ -1,0 +1,59 @@
+@startuml horalis-c2
+!pragma charset UTF-8
+!include <C4/C4_Container>
+
+title C2 • Containers - Horalis
+
+<style>
+note {
+  MaximumWidth 600
+}
+</style>
+
+Person(equipe, "Equipe da clínica", "Usa o painel no navegador")
+System_Ext(appPaciente, "App do paciente", "Cliente da API")
+
+System_Boundary(horalis, "Horalis (docker-compose.yml)") {
+    Container(nginx, "nginx", "nginx 1.27.5", "Arquivos estáticos e repasse ao PHP")
+    Container(app, "app", "PHP 8.2.34 (FPM), Laravel 10.50.3", "Painel em Blade e API v1; na subida, migrations e seed")
+    Container(scheduler, "scheduler", "PHP 8.2.34, Laravel 10.50.3", "schedule:work, enfileira os lembretes")
+    Container(worker, "worker", "PHP 8.2.34, Laravel 10.50.3", "queue:work, envia os lembretes")
+
+    ContainerDb(postgres, "postgres", "PostgreSQL 16.15", "Dados de todas as clínicas")
+    ContainerDb(redis, "redis", "Redis 7.2.16", "Fila, sessões, travas e contadores")
+}
+
+ContainerDb(s3, "s3", "adobe/s3mock 4.7.0", "Anexos")
+
+System_Ext(meta, "WhatsApp Cloud API (Meta)", "Canal principal")
+System_Ext(twilio, "Twilio", "SMS de reserva")
+System_Ext(sentry, "Sentry", "Exceções não tratadas")
+
+Rel_D(equipe, nginx, "Usa o painel", "HTTP, porta 8080")
+Rel_D(appPaciente, nginx, "Chama a API v1", "HTTP/JSON, Bearer")
+Rel_D(nginx, app, "Repassa PHP", "FastCGI, porta 9000")
+Rel(equipe, s3, "Baixa anexo", "HTTP, URL assinada, porta 9090")
+
+Rel_D(app, s3, "Grava anexos", "API S3 sobre HTTP")
+Rel_D(app, postgres, "Lê e grava", "SQL (pdo_pgsql)")
+Rel_D(app, redis, "Sessões e limites", "RESP (Predis)")
+Rel_D(scheduler, postgres, "Busca agendamentos", "SQL (pdo_pgsql)")
+Rel_D(scheduler, redis, "Trava e enfileira", "RESP (Predis)")
+Rel_D(worker, postgres, "Lê e marca envio", "SQL (pdo_pgsql)")
+Rel_D(worker, redis, "Consome a fila", "RESP (Predis)")
+
+Rel_D(worker, meta, "Envia lembrete", "HTTPS/JSON")
+Rel_D(worker, twilio, "Envia SMS", "HTTPS, formulário")
+Rel_U(worker, sentry, "Erros", "HTTPS (SDK)")
+Rel_U(scheduler, sentry, "Erros", "HTTPS (SDK)")
+Rel_U(app, sentry, "Erros", "HTTPS (SDK)")
+
+note as N
+  O compose é o ambiente de desenvolvimento, não a produção.
+  O s3 (s3mock, do compose) ocupa o lugar do Amazon S3, externo.
+  app, worker e scheduler usam a mesma imagem e o mesmo código.
+  No .env.example, Meta, Twilio e Sentry não são chamados.
+end note
+
+SHOW_LEGEND()
+@enduml

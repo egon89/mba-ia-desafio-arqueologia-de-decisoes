@@ -73,12 +73,14 @@ Componentes do código, usados pelos três processos.
 | Controllers do painel (`app/Http/Controllers`) | Login, agenda, agendamentos, anexos, pacientes, profissionais e lista de espera. Respondem com views Blade |
 | Controllers da API v1 (`app/Http/Controllers/Api/V1`) | Token, horários livres e agendamentos |
 | AgendamentoResource | Formato JSON do agendamento na API |
+| Middlewares web e api (`app/Http/Kernel.php`) | Sessão e CSRF no painel; limite de requisições na API |
 | IdentificarTenant | Define a clínica da requisição a partir do usuário ou paciente autenticado |
 | TenantContext, TenantScope, BelongsToTenant (`app/Tenancy`) | Guardam a clínica ativa, filtram as consultas e preenchem `tenant_id` |
 | Disponibilidade (`app/Agenda`) | Horários livres, conflito, feriados e bloqueios |
 | ArmazenamentoAnexos | Grava o anexo no S3 e assina a URL de download |
 | HashCpf e casts dos models | [Cifragem de CPF e notas clínicas, e hash para busca por CPF](adrs/ADR-014-criptografia-de-cpf-e-notas-clinicas-por-campo.md) |
 | Regra Cpf | Valida os dígitos do CPF no cadastro |
+| Handler (`app/Exceptions`) | Envia ao Sentry as exceções não tratadas |
 | AgendamentoStatusAlterado, RegistrarMudancaDeStatus, AvisarListaEspera | Evento de mudança de status e seus dois listeners, síncronos |
 | EnfileirarLembretes | Comando que seleciona os agendamentos e despacha os jobs |
 | EnviarLembreteAgendamento | Job que revalida o agendamento, monta a mensagem e envia |
