@@ -75,7 +75,7 @@ Dez seções obrigatórias, a partir do dossiê D. O validador relê tudo contra
 ### Etapa 6. C4 (`docs/c4/horalis-c1.puml`, `-c2`, `-c3`)
 Nesta ordem, rodando o `-checkonly` já no C1. Os três precisam mostrar o mesmo sistema do HLD.
 
-O `redator-arquitetura` escreve os `.puml` como texto; não há plugin envolvido. O `ferramentas/plantuml.jar` compila e gera as imagens, que ficam fora do fork:
+O `redator-arquitetura` escreve os `.puml` como texto; não há plugin envolvido. O `ferramentas/plantuml.jar` compila e gera as imagens, que ficam fora da `main`:
 
 ```
 java -Djava.awt.headless=true -jar execucao/ferramentas/plantuml.jar -tpng -o "$PWD/execucao/renderizados" "mba-ia-desafio-arqueologia-de-decisoes/docs/c4/*.puml"

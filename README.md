@@ -11,6 +11,7 @@ Os arquivos de trabalho por trás da entrega que está na [branch main](https://
 | [execucao/CATALOGO.md](execucao/CATALOGO.md) | Decisões aprovadas antes de escrever as ADRs |
 | [execucao/dossies/](execucao/dossies/) | Levantamento de evidências por recorte |
 | [execucao/validacoes/](execucao/validacoes/) | Relatórios dos validadores, por etapa |
+| [execucao/renderizados/](execucao/renderizados/) | Imagens dos diagramas C4, geradas dos `.puml` da main |
 | [execucao/validar.py](execucao/validar.py) | Conferência automática da entrega |
 | [.claude/agents/](.claude/agents/) e [.claude/commands/desafio.md](.claude/commands/desafio.md) | Os agentes e o comando que orquestrou o trabalho |
 
