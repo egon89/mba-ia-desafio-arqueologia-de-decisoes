@@ -20,11 +20,27 @@ O enunciado original está no commit base: `git show 683762f:README.md`.
 3. O C3, para os componentes da aplicação.
 4. As ADRs, começando pela do [schema único com tenant_id](docs/adrs/ADR-015-schema-unico-com-tenant-id.md), em que as fontes divergem sobre o motivo da unificação.
 
-Para gerar as imagens dos diagramas:
+Para gerar as imagens a partir dos arquivos `.puml`:
 
 ```bash
 java -jar plantuml.jar -tpng "docs/c4/*.puml"
 ```
+
+## Diagramas C4
+
+Clique em um diagrama para ampliar.
+
+### C1: contexto
+
+[![C1, contexto da Horalis](https://raw.githubusercontent.com/egon89/mba-ia-desafio-arqueologia-de-decisoes/processo/execucao/renderizados/horalis-c1.png)](https://raw.githubusercontent.com/egon89/mba-ia-desafio-arqueologia-de-decisoes/processo/execucao/renderizados/horalis-c1.png)
+
+### C2: containers
+
+[![C2, containers da Horalis](https://raw.githubusercontent.com/egon89/mba-ia-desafio-arqueologia-de-decisoes/processo/execucao/renderizados/horalis-c2.png)](https://raw.githubusercontent.com/egon89/mba-ia-desafio-arqueologia-de-decisoes/processo/execucao/renderizados/horalis-c2.png)
+
+### C3: componentes
+
+[![C3, componentes da Horalis](https://raw.githubusercontent.com/egon89/mba-ia-desafio-arqueologia-de-decisoes/processo/execucao/renderizados/horalis-c3.png)](https://raw.githubusercontent.com/egon89/mba-ia-desafio-arqueologia-de-decisoes/processo/execucao/renderizados/horalis-c3.png)
 
 ## Ferramentas de IA
 
