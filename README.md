@@ -55,6 +55,10 @@ Cada etapa só começava depois de eu aprovar a anterior, e cada validador só r
 
 Para pesar o que virava ADR, usei a regra dos 3 Es: a decisão precisa ser estrutural, evidente e estável. Falta de motivo não derruba o "evidente"; vira Needs Input.
 
+## Registro do processo
+
+O plano, o controle das etapas, o diário, o catálogo, os dossiês, os relatórios de validação, os agentes e o comando `/desafio` estão na [branch processo](https://github.com/egon89/mba-ia-desafio-arqueologia-de-decisoes/tree/processo), separada para que a main tenha só a entrega.
+
 ## Prompts
 
 O pedido que abriu o trabalho (trecho):
